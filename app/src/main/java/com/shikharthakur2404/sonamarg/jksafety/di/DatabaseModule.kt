@@ -3,6 +3,7 @@ package com.shikharthakur2404.sonamarg.jksafety.di
 import android.content.Context
 import androidx.room.Room
 import com.shikharthakur2404.sonamarg.jksafety.data.local.AppPreferenceDao
+import com.shikharthakur2404.sonamarg.jksafety.data.local.ChecklistItemDao
 import com.shikharthakur2404.sonamarg.jksafety.data.local.SafetyDatabase
 import dagger.Module
 import dagger.Provides
@@ -22,9 +23,13 @@ object DatabaseModule {
         context,
         SafetyDatabase::class.java,
         "safety.db",
-    ).build()
+    ).addMigrations(SafetyDatabase.MIGRATION_1_2).build()
 
     @Provides
     fun provideAppPreferenceDao(database: SafetyDatabase): AppPreferenceDao =
         database.appPreferenceDao()
+
+    @Provides
+    fun provideChecklistItemDao(database: SafetyDatabase): ChecklistItemDao =
+        database.checklistItemDao()
 }
